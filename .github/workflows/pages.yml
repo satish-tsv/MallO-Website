@@ -25,6 +25,7 @@ jobs:
       - run: npm install
       - run: npm run build
       - run: node scripts/fetch-images.mjs
+      - run: npm install --no-save @fontsource-variable/outfit@5 && mkdir -p dist/new/fonts && cp node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2 dist/new/fonts/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
